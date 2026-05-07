@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코디 추천 - SEASON COORDI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        SEASON
+        <span class="logo-sub">COORDI</span>
+      </a>
+      
+      <ul class="nav">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="subpage_1.html" class="active">코디 추천</a></li>
+        <li><a href="#">스타일북</a></li>
+        <li><a href="#">마이페이지</a></li>
+      </ul>
+      
+      <div class="header-actions">
+        <div class="auth-buttons">
+          <button class="btn-auth" onclick="showModal('login-modal')">로그인</button>
+          <button class="btn-auth" onclick="showModal('signup-modal')">회원가입</button>
+        </div>
+        <button class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index.html">홈</a>
+      <span>›</span>
+      <strong>코디 추천</strong>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+            </svg>
+            15°C 코디 추천
+          </h1>
+          <p class="page-desc">선선한 날씨에 어울리는 코디를 추천해드려요.</p>
+        </div>
+        <button class="btn-refresh" onclick="refreshResults()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          오늘 날씨 기준 추천
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <section class="filters-section">
+      <div class="filter-group">
+        <span class="filter-label">기온</span>
+        <div class="filter-options">
+          <button class="filter-btn" data-filter="temp" data-value="0-10">0 ~ 10°C</button>
+          <button class="filter-btn" data-filter="temp" data-value="10-15">10 ~ 15°C</button>
+          <button class="filter-btn active" data-filter="temp" data-value="15-20">15 ~ 20°C</button>
+          <button class="filter-btn" data-filter="temp" data-value="20-25">20 ~ 25°C</button>
+          <button class="filter-btn" data-filter="temp" data-value="25+">25°C 이상</button>
+        </div>
+      </div>
+      
+      <div class="filter-group">
+        <span class="filter-label">스타일</span>
+        <div class="filter-options">
+          <button class="filter-btn active" data-filter="style" data-value="전체">전체</button>
+          <button class="filter-btn" data-filter="style" data-value="캐주얼">캐주얼</button>
+          <button class="filter-btn" data-filter="style" data-value="미니멀">미니멀</button>
+          <button class="filter-btn" data-filter="style" data-value="스트릿">스트릿</button>
+          <button class="filter-btn" data-filter="style" data-value="포멀">포멀</button>
+          <button class="filter-btn" data-filter="style" data-value="구수구수">구수구수</button>
+        </div>
+      </div>
+      
+      <div class="filter-group">
+        <span class="filter-label">상황</span>
+        <div class="filter-options">
+          <button class="filter-btn active" data-filter="occasion" data-value="전체">전체</button>
+          <button class="filter-btn" data-filter="occasion" data-value="심심">심심</button>
+          <button class="filter-btn" data-filter="occasion" data-value="여행">여행</button>
+          <button class="filter-btn" data-filter="occasion" data-value="공음">공음</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Header -->
+    <div class="results-header">
+      <span class="results-count" id="results-count">총 8개의 코디</span>
+      <select class="sort-select">
+        <option>추천순</option>
+        <option>최신순</option>
+        <option>인기순</option>
+      </select>
+    </div>
+
+    <!-- Outfit Grid -->
+    <div class="outfit-grid" id="outfits-grid">
+      <!-- Dynamic content -->
+    </div>
+
+    <!-- Pagination -->
+    <nav class="pagination">
+      <button class="page-btn" disabled>‹</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">›</button>
+    </nav>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-logo">SEASON</div>
+          <div class="footer-logo-sub">COORDI</div>
+        </div>
+        
+        <ul class="footer-links">
+          <li><a href="#">소개</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="#">문의하기</a></li>
+        </ul>
+        
+        <div class="footer-social">
+          <a href="#" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+              <path d="M12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.175 4.483c-.27-.038-.55-.068-.83-.09C19.47 4.29 18.57 4.25 17.66 4.25c-1.8 0-3.01.72-3.63 2.15v3.85h6.97v5.25h-6.97V24h-5.5V15.5H4.5v-5.25h3.03V5.83C7.53 2.92 9.81 1.5 13.62 1.5c1.71 0 3.18.12 4.41.37l.145.03v2.583z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        © 2024 SEASON COORDI. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">로그인</h2>
+        <button class="modal-close" onclick="hideModal('login-modal')">×</button>
+      </div>
+      <form onsubmit="login(event)">
+        <div class="form-group">
+          <label class="form-label">이메일</label>
+          <input type="email" id="login-email" class="form-input" placeholder="email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">비밀번호</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="form-submit">로그인</button>
+      </form>
+      <div class="form-switch">
+        계정이 없으신가요? <button onclick="hideModal('login-modal'); showModal('signup-modal')">회원가입</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signup-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">회원가입</h2>
+        <button class="modal-close" onclick="hideModal('signup-modal')">×</button>
+      </div>
+      <form onsubmit="signUp(event)">
+        <div class="form-group">
+          <label class="form-label">이메일</label>
+          <input type="email" id="signup-email" class="form-input" placeholder="email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">비밀번호</label>
+          <input type="password" id="signup-password" class="form-input" placeholder="6자 이상" required minlength="6">
+        </div>
+        <button type="submit" class="form-submit">회원가입</button>
+      </form>
+      <div class="form-switch">
+        이미 계정이 있으신가요? <button onclick="hideModal('signup-modal'); showModal('login-modal')">로그인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

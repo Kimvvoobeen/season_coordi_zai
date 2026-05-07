@@ -1,0 +1,205 @@
+{
+  "featured": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&h=500&fit=crop",
+      "category": "겨울",
+      "title": "포근한 겨울 데일리룩",
+      "tags": ["#겨울", "#데일리", "#따뜻한"],
+      "temperature": "0 ~ 10°C"
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop",
+      "category": "봄",
+      "title": "봄의 계절룩",
+      "tags": ["#봄", "#계절룩", "#산뜻한"],
+      "temperature": "10 ~ 15°C"
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=500&fit=crop",
+      "category": "여름",
+      "title": "여름의 미니멀룩",
+      "tags": ["#여름", "#미니멀", "#시원한"],
+      "temperature": "20°C 이상"
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop",
+      "category": "가을",
+      "title": "가을의 구수구수룩",
+      "tags": ["#가을", "#구수구수", "#늦어가기"],
+      "temperature": "15 ~ 20°C"
+    }
+  ],
+  "outfits": [
+    {
+      "id": 101,
+      "image": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=100&h=120&fit=crop",
+      "category": "계절룩",
+      "title": "데일리 계절룩",
+      "description": "편안하면서도 감각적인 데일리룩",
+      "tags": ["#스타일북", "#데일리"],
+      "temperature": "14 ~ 18°C",
+      "season": "봄 / 가을",
+      "style": "캐주얼",
+      "occasion": "전체",
+      "components": [
+        { "name": "미니멀 하이넥 자켓", "type": "OUTER", "color": "라이트 그레이" },
+        { "name": "기본 라운드 니트", "type": "TOP", "color": "블랙" },
+        { "name": "와이드 슬랙스 팬츠", "type": "BOTTOM", "color": "차콜" },
+        { "name": "클래식 스니커즈", "type": "SHOES", "color": "화이트" },
+        { "name": "미니백 크로스백", "type": "BAG", "color": "블랙" }
+      ],
+      "tip": "몸통 볼륨 때문에 매서운 짐감함을 살리고, 여유 있는 실루엣으로 편안하면서도 세련된 무드를 연출했어요."
+    },
+    {
+      "id": 102,
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=100&h=120&fit=crop",
+      "category": "미니멀",
+      "title": "미니멀 롱코트룩",
+      "description": "심플한 톤으로 조화된 미니멀룩",
+      "tags": ["#미니멀", "#롱코트"],
+      "temperature": "15 ~ 19°C",
+      "season": "봄 / 가을",
+      "style": "미니멀",
+      "occasion": "전체",
+      "components": [
+        { "name": "롱코트", "type": "OUTER", "color": "베이지" },
+        { "name": "크롭 탑", "type": "TOP", "color": "화이트" },
+        { "name": "와이드 팬츠", "type": "BOTTOM", "color": "베이지" },
+        { "name": "로퍼", "type": "SHOES", "color": "브라운" },
+        { "name": "토트백", "type": "BAG", "color": "베이지" }
+      ],
+      "tip": "심플한 컬러 조합으로 깔끔하고 세련된 느낌을 줍니다."
+    },
+    {
+      "id": 103,
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=120&fit=crop",
+      "category": "스트릿",
+      "title": "스트릿 후드룩",
+      "description": "힙입에서 편안한 스트릿 룩",
+      "tags": ["#스트릿", "#후디"],
+      "temperature": "13 ~ 17°C",
+      "season": "봄 / 가을",
+      "style": "스트릿",
+      "occasion": "전체",
+      "components": [
+        { "name": "후드 자켓", "type": "OUTER", "color": "블랙" },
+        { "name": "오버핏 티셔츠", "type": "TOP", "color": "그레이" },
+        { "name": "조거 팬츠", "type": "BOTTOM", "color": "차콜" },
+        { "name": "운동화", "type": "SHOES", "color": "화이트" },
+        { "name": "메신저백", "type": "BAG", "color": "블랙" }
+      ],
+      "tip": "오버핏 아이템으로 편안하면서도 멋스러운 분위기를 연출합니다."
+    },
+    {
+      "id": 104,
+      "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100&h=120&fit=crop",
+      "category": "구수구수",
+      "title": "여성룩 데일리 코디",
+      "description": "구수 맞은 귀여움이 묻어나는 룩",
+      "tags": ["#여성", "#데일리", "#귀여운"],
+      "temperature": "15 ~ 20°C",
+      "season": "봄 / 가을",
+      "style": "페미닌",
+      "occasion": "전체",
+      "components": [
+        { "name": "카디건", "type": "OUTER", "color": "블랙" },
+        { "name": "프릴 블라우스", "type": "TOP", "color": "화이트" },
+        { "name": "플레어 스커트", "type": "BOTTOM", "color": "블랙" },
+        { "name": "플랫슈즈", "type": "SHOES", "color": "블랙" },
+        { "name": "클러치백", "type": "BAG", "color": "블랙" }
+      ],
+      "tip": "부드러운 실루엣과 프릴 디테일로 여성스러운 매력을 더합니다."
+    },
+    {
+      "id": 105,
+      "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=100&h=120&fit=crop",
+      "category": "계절룩",
+      "title": "블랙이지 계절룩",
+      "description": "계절학에 흘러들 블랙이지 코디",
+      "tags": ["#블랙", "#계절룩"],
+      "temperature": "14 ~ 18°C",
+      "season": "봄 / 가을",
+      "style": "모던",
+      "occasion": "전체",
+      "components": [
+        { "name": "블레이저", "type": "OUTER", "color": "블랙" },
+        { "name": "크롭 탑", "type": "TOP", "color": "화이트" },
+        { "name": "와이드 팬츠", "type": "BOTTOM", "color": "화이트" },
+        { "name": "힐", "type": "SHOES", "color": "블랙" },
+        { "name": "토트백", "type": "BAG", "color": "블랙" }
+      ],
+      "tip": "블랙과 화이트의 대비로 세련되고 모던한 느낌을 줍니다."
+    },
+    {
+      "id": 106,
+      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=100&h=120&fit=crop",
+      "category": "미니멀",
+      "title": "톤온 톤 코디",
+      "description": "차분한 톤온 톤 감성 캡슐 룩",
+      "tags": ["#톤온톤", "#캡슐"],
+      "temperature": "15 ~ 20°C",
+      "season": "봄 / 가을",
+      "style": "미니멀",
+      "occasion": "전체",
+      "components": [
+        { "name": "카디건", "type": "OUTER", "color": "베이지" },
+        { "name": "니트", "type": "TOP", "color": "베이지" },
+        { "name": "슬랙스", "type": "BOTTOM", "color": "그레이" },
+        { "name": "로퍼", "type": "SHOES", "color": "브라운" },
+        { "name": "숄더백", "type": "BAG", "color": "베이지" }
+      ],
+      "tip": "톤온톤 컬러로 통일감 있고 차분한 분위기를 만듭니다."
+    },
+    {
+      "id": 107,
+      "image": "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=100&h=120&fit=crop",
+      "category": "스트릿",
+      "title": "레더 자켓룩",
+      "description": "시크한 무드의 레더 자켓 코디",
+      "tags": ["#레더", "#자켓"],
+      "temperature": "13 ~ 17°C",
+      "season": "봄 / 가을",
+      "style": "스트릿",
+      "occasion": "전체",
+      "components": [
+        { "name": "레더 자켓", "type": "OUTER", "color": "블랙" },
+        { "name": "티셔츠", "type": "TOP", "color": "화이트" },
+        { "name": "스키니 진", "type": "BOTTOM", "color": "블랙" },
+        { "name": "부츠", "type": "SHOES", "color": "블랙" },
+        { "name": "백팩", "type": "BAG", "color": "블랙" }
+      ],
+      "tip": "레더 자켓으로 강렬하고 시크한 포인트를 줍니다."
+    },
+    {
+      "id": 108,
+      "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=500&fit=crop",
+      "thumbnail": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=100&h=120&fit=crop",
+      "category": "구수구수",
+      "title": "소셋차 코디",
+      "description": "편안하고 소탈한 스타일링 코디",
+      "tags": ["#소셋", "#편안"],
+      "temperature": "15 ~ 20°C",
+      "season": "봄 / 가을",
+      "style": "캐주얼",
+      "occasion": "전체",
+      "components": [
+        { "name": "스웨터", "type": "TOP", "color": "그레이" },
+        { "name": "면바지", "type": "BOTTOM", "color": "베이지" },
+        { "name": "스니커즈", "type": "SHOES", "color": "화이트" },
+        { "name": "크로스백", "type": "BAG", "color": "네이비" }
+      ],
+      "tip": "편안한 핏과 부드러운 색감으로 일상에 잘 어울립니다."
+    }
+  ]
+}
